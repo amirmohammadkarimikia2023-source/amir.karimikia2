@@ -1,0 +1,68 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalClose = document.getElementById('modalClose');
+    const modalContent = document.getElementById('modalContent');
+    const cartButton = document.getElementById('cartButton');
+    const cartCount = document.getElementById('cartCount');
+    
+    let cart = 0;
+
+    // تابع بستن پاپ‌آپ
+    function closeModal() {
+        if (modalBackdrop) {
+            modalBackdrop.hidden = true;
+            modalBackdrop.style.display = 'none';
+        }
+    }
+
+    // تابع باز کردن پاپ‌آپ
+    window.showDetails = function(courseTitle, courseDesc, coursePrice) {
+        if (modalBackdrop && modalContent) {
+            modalContent.innerHTML = `
+                <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 0.75rem; color: #0f172a;">${courseTitle}</h3>
+                <p style="color: #475569; font-size: 0.95rem; margin-bottom: 1.25rem; line-height: 1.6;">${courseDesc}</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; pt-3;">
+                    <span style="font-weight: 800; color: #0284c7; font-size: 1.1rem;">${coursePrice} تومان</span>
+                    <button id="addToCartModalBtn" style="background: #0284c7; color: white; border: none; padding: 0.5rem 1rem; border-radius: 0.5rem; cursor: pointer; font-weight: bold;">افزودن به سبد خرید</button>
+                </div>
+            `;
+            modalBackdrop.hidden = false;
+            modalBackdrop.style.display = 'grid';
+
+            // دکمه افزودن داخل مودال
+            const addBtn = document.getElementById('addToCartModalBtn');
+            if (addBtn) {
+                addBtn.onclick = () => {
+                    cart++;
+                    if (cartCount) cartCount.textContent = cart;
+                    addBtn.textContent = 'اضافه شد ✓';
+                    addBtn.style.background = '#10b981';
+                };
+            }
+        }
+    };
+
+    // رویداد بستن با دکمه ×
+    if (modalClose) {
+        modalClose.onclick = (e) => {
+            e.preventDefault();
+            closeModal();
+        };
+    }
+
+    // بستن با کلیک روی پس‌زمینه تیره
+    if (modalBackdrop) {
+        modalBackdrop.onclick = (e) => {
+            if (e.target === modalBackdrop) {
+                closeModal();
+            }
+        };
+    }
+
+    // کلیک روی دکمه سبد خرید بالای صفحه
+    if (cartButton) {
+        cartButton.onclick = () => {
+            alert(cart > 0 ? `شما ${cart} دوره در سبد خرید خود دارید.` : 'سبد خرید شما خالی است.');
+        };
+    }
+});
